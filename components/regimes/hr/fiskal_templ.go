@@ -27,9 +27,9 @@ const (
 // Fiskal renders the fiscalization codes of a Croatian B2C invoice: the
 // ZKI (issuer's protection code), the JIR (unique invoice identifier) and
 // the QR code a buyer scans to check the invoice with the Tax
-// Administration. The Fiscalization Act (Art. 9(5)) asks for the ZKI and
-// the JIR on the printed invoice. An invoice that CIS has not accepted yet
-// has no JIR, and its QR code holds the ZKI.
+// Administration. The Fiscalization Act (Art. 7(1), points 4–6) asks for
+// the JIR, the ZKI and the QR code on the invoice. An invoice that CIS has
+// not accepted yet has no JIR, and its QR code holds the ZKI.
 func Fiskal(env *gobl.Envelope) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
