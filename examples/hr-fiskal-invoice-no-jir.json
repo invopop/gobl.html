@@ -4,7 +4,7 @@
 		"uuid": "019a5a3e-6c1e-7d4a-9b8e-2f4c6a8d0e13",
 		"dig": {
 			"alg": "sha256",
-			"val": "f9edf6454f7f222e10c8c841fa606a0c8b96969a1732eac8cd8a795d5e745c6d"
+			"val": "ad8910083a5a3458d03e236b9bb9387f6298a0635c171c7dbfaeaa706e2451e0"
 		},
 		"stamps": [
 			{
@@ -28,7 +28,12 @@
 		"issue_time": "13:58:10",
 		"currency": "EUR",
 		"tax": {
-			"prices_include": "VAT"
+			"prices_include": "VAT",
+			"ext": {
+				"hr-fiskal-device": "1",
+				"hr-fiskal-premises": "POS1",
+				"hr-fiskal-sequence-scope": "P"
+			}
 		},
 		"supplier": {
 			"name": "Invopop d.o.o.",
@@ -36,6 +41,21 @@
 				"country": "HR",
 				"code": "80432461483"
 			},
+			"people": [
+				{
+					"key": "operator",
+					"name": {
+						"given": "Ivan",
+						"surname": "Horvat"
+					},
+					"identities": [
+						{
+							"type": "OIB",
+							"code": "80432461483"
+						}
+					]
+				}
+			],
 			"addresses": [
 				{
 					"num": "1",

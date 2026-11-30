@@ -100,7 +100,11 @@ templ titleHero(doc internal.Document) {
 }
 
 templ titleCode(doc internal.Document) {
-	@joinCode(doc, doc.GetSeries(), doc.GetCode())
+	if number := hr.InvoiceNumber(doc); number != "" {
+		{ number }
+	} else {
+		@joinCode(doc, doc.GetSeries(), doc.GetCode())
+	}
 }
 
 templ joinCode(doc internal.Document, series, code cbc.Code) {
