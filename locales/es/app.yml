@@ -102,9 +102,9 @@ es:
       taxes:
         title: "Impuestos"
         category: "Impuesto"
-        base: "Base imp."
-        rate: "Tasa"
-        amount: "Monto"
+        base: "Base"
+        rate: "Tipo"
+        amount: "Cuota"
         exemption: "Exención"
         no_percent: "—"
 
