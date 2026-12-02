@@ -64,24 +64,6 @@ func KindLabel(kind string) string {
 	return kind
 }
 
-// KindStatus maps a document kind to a TagStatus color.
-func KindStatus(kind string) string {
-	switch kind {
-	case "invoice":
-		return "blue"
-	case "credit-note", "debit-note", "corrective":
-		return "orange"
-	case "order", "proforma":
-		return "purple"
-	case "delivery":
-		return "teal"
-	case "payment":
-		return "green"
-	default:
-		return "grey"
-	}
-}
-
 // Groups derives the facet groups from the catalog entries.
 func Groups(entries []catalog.Entry) []Group {
 	collect := func(key, title, all string, of func(catalog.Entry) []string, label func(string) string) Group {
