@@ -217,10 +217,8 @@ func Title(s string) string {
 // preview holds the toolbar and the paper canvas.
 templ preview(entries []catalog.Entry) {
 	<div class="flex-1 min-w-0 flex flex-col">
-		// The header keeps three fixed rows so the layout never shifts between
-		// examples: title with the links, one line of description, one line
-		// of tags. Every example's description and tags are rendered and the
-		// current one shown, so the tags keep PopUI's styling.
+		// The header keeps two fixed rows so the layout never shifts between
+		// examples: title with the links and one line of description.
 		<div class="px-4 py-2 flex flex-col gap-1 border-b border-border bg-background shrink-0">
 			<div class="h-7 flex items-center gap-4">
 				<span class="font-medium truncate min-w-0 flex-1" x-text="currentTitle()"></span>
@@ -247,19 +245,6 @@ templ preview(entries []catalog.Entry) {
 					} else {
 						<span class="text-foreground-default-tertiary italic" :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>No description</span>
 					}
-				}
-			</div>
-			<div class="h-6 overflow-hidden">
-				for _, e := range entries {
-					<span class="flex items-center gap-1 whitespace-nowrap" :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>
-						@popui.TagStatus(props.TagStatus{Label: KindLabel(e.Kind), Status: KindStatus(e.Kind)})
-						for _, a := range e.Addons {
-							@popui.TagStatus(props.TagStatus{Label: a, Status: "steelBlue"})
-						}
-						for _, t := range e.Tags {
-							@popui.TagStatus(props.TagStatus{Label: t, Status: "grey"})
-						}
-					</span>
 				}
 			</div>
 		</div>
