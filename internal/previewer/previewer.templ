@@ -171,9 +171,9 @@ templ filter(groups []Group) {
 		@popui.Button(props.Button{
 			Variant:    props.ButtonVariantTransparent,
 			Size:       props.ButtonSizeIconSmall,
-			Attributes: templ.Attributes{":class": "hasFilters() ? '' : 'hidden'", "@click": "clearAll()", "title": "Clear filters"},
+			Attributes: templ.Attributes{":disabled": "!hasFilters()", "@click": "clearAll()", "title": "Clear filters"},
 		}) {
-			@icons.Reset()
+			@icons.Close()
 		}
 	</div>
 }
@@ -205,21 +205,16 @@ templ list(entries []catalog.Entry, groups []Group) {
 						href="#"
 						data-row
 						data-file={ e.File }
-						class="flex flex-col gap-0.5 px-4 py-1.5 border-b border-border cursor-pointer min-w-0"
+						class="flex items-center gap-2 px-4 py-2 border-b border-border cursor-pointer min-w-0 text-base"
 						:class={ "isVisible('" + e.File + "') ? '' : 'hidden'" }
 						:data-selected={ "selected === '" + e.File + "' ? '' : null" }
 						@click.prevent={ "select('" + e.File + "')" }
 						title={ e.File }
 					>
-						<span class="flex items-center gap-2 min-w-0 text-base">
-							if e.Country != "" {
-								@popui.Image(props.Image{Src: FlagURL(e.Country), Alt: strings.ToUpper(e.Country), Class: "w-3.5 h-2.5 rounded-[1.5px] shrink-0"})
-							}
-							<span class="truncate">{ Title(e.Title) }</span>
-						</span>
-						if e.Description != "" {
-							<span class="truncate text-sm text-foreground-default-tertiary pl-[22px]">{ e.Description }</span>
+						if e.Country != "" {
+							@popui.Image(props.Image{Src: FlagURL(e.Country), Alt: strings.ToUpper(e.Country), Class: "w-3.5 h-2.5 rounded-[1.5px] shrink-0"})
 						}
+						<span class="truncate">{ Title(e.Title) }</span>
 					</a>
 				</li>
 			}
