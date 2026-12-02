@@ -13,6 +13,7 @@ import (
 	"github.com/invopop/gobl.html/components/regimes/co"
 	"github.com/invopop/gobl.html/components/regimes/es"
 	"github.com/invopop/gobl.html/components/regimes/gr"
+	"github.com/invopop/gobl.html/components/regimes/hr"
 	"github.com/invopop/gobl.html/components/regimes/it"
 	"github.com/invopop/gobl.html/components/regimes/mx"
 	"github.com/invopop/gobl.html/components/regimes/pl"
@@ -60,6 +61,7 @@ templ Invoice(env *gobl.Envelope, inv *bill.Invoice) {
 					@pt.ATQR(env)
 					@sa.ZATCAQR(env)
 					@gr.IAPR(env)
+					@hr.Fiskal(env)
 				</div>
 			</div>
 		</article>
@@ -98,7 +100,11 @@ templ titleHero(doc internal.Document) {
 }
 
 templ titleCode(doc internal.Document) {
-	@joinCode(doc, doc.GetSeries(), doc.GetCode())
+	if number := hr.InvoiceNumber(doc); number != "" {
+		{ number }
+	} else {
+		@joinCode(doc, doc.GetSeries(), doc.GetCode())
+	}
 }
 
 templ joinCode(doc internal.Document, series, code cbc.Code) {
