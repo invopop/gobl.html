@@ -15,6 +15,7 @@ function previewer() {
     addon: (e) => e.addons ?? [],
     tag: (e) => e.tags ?? [],
   };
+  const FILTERS = ["kind", "addon", "tag"]; // the groups the one filter select covers
   // Parameters an example's own state resets when it is shown. The locale
   // is not among them: a locale chosen in the header applies to every
   // example, and "default" falls back to each example's own.
@@ -71,6 +72,12 @@ function previewer() {
       this.q = u.get("q") ?? "";
       for (const k of Object.keys(GROUPS)) this.filters[k] = (u.get(k) ?? "").split(",").filter(Boolean);
       for (const k of Object.keys(GROUPS)) this.filters[k] = this.filters[k].slice(0, 1);
+      // Only one of the filter groups may be set; the first in the URL wins.
+      let seen = false;
+      for (const k of FILTERS) {
+        if (this.filters[k].length && seen) this.filters[k] = [];
+        if (this.filters[k].length) seen = true;
+      }
       this.selected = u.get("file");
     },
     writeURL() {
@@ -113,26 +120,30 @@ function previewer() {
     isOn(key, value) {
       return value === "" ? this.filters[key].length === 0 : this.filters[key].includes(value);
     },
-    // Every group is a single choice; the empty value ("All …") clears it.
-    // The country drives the groups below: they only list the documents,
-    // addons and content its examples have, and lose a choice the new
-    // country cannot satisfy.
+    // The country is the scope: the filter only lists the documents, addons
+    // and content its examples have, and loses a choice the new country
+    // cannot satisfy. The filter itself is one choice across its groups, so
+    // picking a document kind, an addon or a content tag replaces the other.
     available(key, value) {
       return this.entries.some((e) => this.matchesGroup(e, "country") && GROUPS[key](e).includes(value));
     },
-    availableCount(key) {
-      const seen = new Set();
-      for (const e of this.entries) if (this.matchesGroup(e, "country")) for (const v of GROUPS[key](e)) seen.add(v);
-      return seen.size;
-    },
     choose(key, value) {
-      this.filters[key] = value ? [value] : [];
       if (key === "country") {
-        for (const k of Object.keys(GROUPS)) {
-          if (k !== "country") this.filters[k] = this.filters[k].filter((v) => this.available(k, v));
-        }
+        this.filters.country = value ? [value] : [];
+        for (const k of FILTERS) this.filters[k] = this.filters[k].filter((v) => this.available(k, v));
+      } else {
+        for (const k of FILTERS) this.filters[k] = k === key && value ? [value] : [];
       }
       this.filtersChanged();
+    },
+    // The filter select's value is "group:value", or empty for all.
+    filterValue() {
+      for (const k of FILTERS) if (this.filters[k].length) return k + ":" + this.filters[k][0];
+      return "";
+    },
+    chooseFilter(v) {
+      const i = v.indexOf(":");
+      this.choose(i < 0 ? "kind" : v.slice(0, i), i < 0 ? "" : v.slice(i + 1));
     },
     hasFilters() {
       return !!this.q || Object.values(this.filters).some((f) => f.length);
@@ -151,10 +162,6 @@ function previewer() {
       const vis = this.visible;
       if (this.selected && !vis.some((e) => e.file === this.selected)) this.selected = null;
       if (!this.selected && vis.length) this.selected = vis[0].file;
-    },
-    countLabel() {
-      const n = this.visible.length;
-      return n === this.entries.length ? `${n} examples` : `${n} of ${this.entries.length}`;
     },
 
     // ---- Selection ---------------------------------------------------
