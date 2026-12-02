@@ -45,6 +45,45 @@ var kindLabels = map[string]string{
 	"message":     "Message",
 }
 
+// countryNames gives the tax countries of the examples a readable name.
+var countryNames = map[string]string{
+	"ar": "Argentina",
+	"au": "Australia",
+	"be": "Belgium",
+	"br": "Brazil",
+	"ca": "Canada",
+	"ch": "Switzerland",
+	"co": "Colombia",
+	"de": "Germany",
+	"dk": "Denmark",
+	"el": "Greece",
+	"es": "Spain",
+	"fi": "Finland",
+	"fr": "France",
+	"gb": "United Kingdom",
+	"ie": "Ireland",
+	"in": "India",
+	"it": "Italy",
+	"mx": "Mexico",
+	"nl": "Netherlands",
+	"no": "Norway",
+	"pl": "Poland",
+	"pt": "Portugal",
+	"ro": "Romania",
+	"sa": "Saudi Arabia",
+	"se": "Sweden",
+	"sg": "Singapore",
+	"us": "United States",
+}
+
+// CountryName returns the readable name of a lower-case tax country code.
+func CountryName(code string) string {
+	if n, ok := countryNames[code]; ok {
+		return n
+	}
+	return strings.ToUpper(code)
+}
+
 // FlagURL returns the CDN flag image for a lower-case tax country code.
 // Tax codes that differ from ISO 3166-1 (Greece uses EL) are mapped to the
 // ISO code the flag set is keyed by.
@@ -81,7 +120,7 @@ func Groups(entries []catalog.Entry) []Group {
 		return g
 	}
 	return []Group{
-		collect("country", "Country", "All countries", func(e catalog.Entry) []string { return []string{e.Country} }, strings.ToUpper),
+		collect("country", "Country", "All countries", func(e catalog.Entry) []string { return []string{e.Country} }, CountryName),
 		collect("kind", "Document", "All documents", func(e catalog.Entry) []string { return []string{e.Kind} }, KindLabel),
 		collect("addon", "Addon", "All addons", func(e catalog.Entry) []string { return e.Addons }, func(s string) string { return s }),
 		collect("tag", "Content", "All content", func(e catalog.Entry) []string { return e.Tags }, func(s string) string { return s }),
