@@ -17,7 +17,7 @@ import (
 )
 
 // TestOptionsBindQuery checks Echo binds the query into the embedded Params,
-// which is what the previewer and the benchmark rely on.
+// which is what the previewer relies on.
 func TestOptionsBindQuery(t *testing.T) {
 	e := echo.New()
 	req := httptest.NewRequest(http.MethodGet, "/x.html?locale=es&layout=Letter&embed_assets=true&void=false&watermark=DRAFT&thousands_separator=.", nil)
