@@ -9,9 +9,9 @@ import (
 )
 
 // Params is the serializable form of the rendering options, so that the same
-// configuration can arrive as JSON (the WASM renderer), as query parameters
-// (the development server) or as a task configuration (pdf.go). Field names
-// follow pdf.go's task configuration.
+// configuration can arrive as JSON or query parameters (the development
+// server) or as a task configuration (pdf.go). Field names follow pdf.go's
+// task configuration.
 //
 // Date and time formats accept either Go reference layouts or the subset of
 // strftime directives used by Invopop's configuration forms (%Y, %m, %d, %H,

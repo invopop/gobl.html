@@ -9,7 +9,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"time"
 
@@ -113,24 +112,17 @@ func prepareEcho() *echo.Echo {
 	return e
 }
 
-// render parses the envelope and renders it, reporting the time both took
-// in the X-Render-Ms header so the previewer's benchmark can compare it with
-// goblRender in the browser, which also parses the envelope it is given.
+// render parses the envelope and renders it with the request's options.
 func (s *serveOpts) render(c echo.Context, req *options, ed []byte, opts []goblhtml.Option) ([]byte, error) {
-	ctx := c.Request().Context()
 	opts = append(opts, req.Options()...)
-	start := time.Now()
 	env := new(gobl.Envelope)
 	if err := json.Unmarshal(ed, env); err != nil {
 		return nil, fmt.Errorf("unmarshalling file: %w", err)
 	}
-	out, err := goblhtml.Render(ctx, env, opts...)
+	out, err := goblhtml.Render(c.Request().Context(), env, opts...)
 	if err != nil {
 		return nil, fmt.Errorf("generating html: %w", err)
 	}
-	ms := float64(time.Since(start).Microseconds()) / 1000
-	c.Response().Header().Set("X-Render-Ms", strconv.FormatFloat(ms, 'f', 3, 64))
-	c.Response().Header().Set("Server-Timing", "render;dur="+strconv.FormatFloat(ms, 'f', 3, 64))
 	return out, nil
 }
 

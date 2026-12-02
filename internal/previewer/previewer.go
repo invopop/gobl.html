@@ -1,6 +1,6 @@
 // Package previewer holds the page the development server serves at /: a
-// filterable catalog of the examples rendered in the browser through the
-// WebAssembly build, built with PopUI and driven by Alpine.
+// filterable catalog of the examples, each rendered by the server onto a
+// true-ratio sheet, built with PopUI and driven by Alpine.
 package previewer
 
 import (
@@ -127,7 +127,7 @@ var localeNames = map[string]string{
 	"ro": "Română",
 }
 
-// LocaleOptions lists the locales embedded in the renderer for the header
+// LocaleOptions lists the shipped locales for the header
 // selector, after an entry that keeps each example's own locale.
 func LocaleOptions() []props.SelectOption {
 	codes := locales.Codes()

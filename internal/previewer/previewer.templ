@@ -12,7 +12,7 @@ import (
 
 // Page renders the previewer. The catalog is embedded as JSON for the Alpine
 // component in previewer.js, which filters the server-rendered rows and
-// renders the selected example through the WebAssembly build.
+// shows the selected example as the server renders it.
 templ Page(entries []catalog.Entry) {
 	{{ groups := Groups(entries) }}
 	@popui.App(props.App{
@@ -21,7 +21,6 @@ templ Page(entries []catalog.Entry) {
 		Data:         "previewer()",
 		Head:         pageStyle(),
 		Scripts: []props.Script{
-			{Src: "/wasm/wasm_exec.js"},
 			{Src: "/previewer.js"},
 		},
 	}) {
@@ -63,13 +62,6 @@ templ Page(entries []catalog.Entry) {
 				@icons.Sliders()
 				Options
 			}
-			@popui.Button(props.Button{
-				Variant:    props.ButtonVariantSecondary,
-				Size:       props.ButtonSizeIconLarge,
-				Attributes: templ.Attributes{"@click": "runBenchmark()", ":disabled": "!ready || running", "title": "Benchmark: render the listed examples through WASM and natively side by side"},
-			}) {
-				@icons.Dashboard()
-			}
 		}
 		@popui.Main(props.Main{Class: "flex-row gap-0 overflow-hidden justify-start"}) {
 			@list(entries)
@@ -88,8 +80,7 @@ templ pageStyle() {
 		[data-row]:hover { background: var(--color-background-default-secondary); }
 		[data-row][data-selected]:hover { background: var(--color-background-selected-default); }
 		.pv-canvas { display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 28px 28px 56px; min-height: 100%; }
-		.pv-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-		.pv-caption { font-size: 12px; font-weight: 500; color: var(--color-foreground-default-secondary); }
+		.pv-stack { display: flex; flex-direction: column; align-items: center; }
 		.pv-paper { position: relative; flex: none; background: #fff; }
 		.pv-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 		.pv-sheet iframe { display: block; border: 0; background: #fff; }
@@ -120,7 +111,7 @@ templ search() {
 // with the other groups, the groups below the country only list what its
 // examples have, and the addon group only shows when there is a choice.
 templ sidebar(groups []Group) {
-	@popui.Sidebar(props.Sidebar{Attributes: templ.Attributes{":style": "bench ? 'display:none' : ''"}}) {
+	@popui.Sidebar(props.Sidebar{}) {
 		@popui.SidebarHeader() {
 			@icons.Gobl()
 			<span>gobl.html</span>
@@ -177,7 +168,7 @@ templ sidebar(groups []Group) {
 
 // list renders every example once; Alpine shows the ones the filters keep.
 templ list(entries []catalog.Entry) {
-	<div class="w-80 shrink-0 border-r border-border bg-background overflow-y-auto flex flex-col" :style="bench ? 'display:none' : ''">
+	<div class="w-80 shrink-0 border-r border-border bg-background overflow-y-auto flex flex-col">
 		<div class="sticky top-0 h-10 px-4 flex items-center gap-2 text-sm text-foreground-default-secondary border-b border-border bg-background shrink-0">
 			<span x-text="visible.length + ' of ' + entries.length + ' examples'"></span>
 			<a href="#" class="text-foreground-selected hover:underline whitespace-nowrap" x-show="hasFilters()" x-cloak @click.prevent="clearAll()">Remove filter</a>
@@ -223,9 +214,7 @@ func Title(s string) string {
 	return strings.ToUpper(s[:1]) + s[1:]
 }
 
-// preview holds the toolbar and the paper canvas. While a benchmark runs the
-// canvas shows the browser and server renders side by side; once it finishes
-// the main sheet shows the results laid out like a GOBL document.
+// preview holds the toolbar and the paper canvas.
 templ preview(entries []catalog.Entry) {
 	<div class="flex-1 min-w-0 flex flex-col">
 		// The header keeps three fixed rows so the layout never shifts between
@@ -235,15 +224,8 @@ templ preview(entries []catalog.Entry) {
 		<div class="px-4 py-2 flex flex-col gap-1 border-b border-border bg-background shrink-0">
 			<div class="h-7 flex items-center gap-4">
 				<span class="font-medium truncate min-w-0 flex-1" x-text="currentTitle()"></span>
-				<span class="text-sm text-foreground-critical truncate" x-show="error" x-text="error"></span>
 				<span class="shrink-0 flex items-center gap-1">
-					<template x-if="bench && !running">
-						@popui.Button(props.Button{Variant: props.ButtonVariantTransparent, Size: props.ButtonSizeSmall, Attributes: templ.Attributes{"@click": "closeBenchmark()"}}) {
-							@icons.ArrowLeft()
-							Back to preview
-						}
-					</template>
-					<template x-if="current && !bench">
+					<template x-if="current">
 						<span class="flex items-center gap-1">
 							@popui.Button(props.Button{Variant: props.ButtonVariantTransparent, Size: props.ButtonSizeSmall, Href: "#", Target: "_blank", Attributes: templ.Attributes{":href": "serverURL(current.file, 'html')"}}) {
 								HTML
@@ -261,15 +243,15 @@ templ preview(entries []catalog.Entry) {
 			<div class="h-5 text-sm text-foreground-default-secondary truncate">
 				for _, e := range entries {
 					if e.Description != "" {
-						<span :class={ "selected === '" + e.File + "' && !bench ? '' : 'hidden'" }>{ e.Description }</span>
+						<span :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>{ e.Description }</span>
 					} else {
-						<span class="text-foreground-default-tertiary italic" :class={ "selected === '" + e.File + "' && !bench ? '' : 'hidden'" }>No description</span>
+						<span class="text-foreground-default-tertiary italic" :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>No description</span>
 					}
 				}
 			</div>
 			<div class="h-6 overflow-hidden">
 				for _, e := range entries {
-					<span class="flex items-center gap-1 whitespace-nowrap" :class={ "selected === '" + e.File + "' && !bench ? '' : 'hidden'" }>
+					<span class="flex items-center gap-1 whitespace-nowrap" :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>
 						@popui.TagStatus(props.TagStatus{Label: KindLabel(e.Kind), Status: KindStatus(e.Kind)})
 						for _, a := range e.Addons {
 							@popui.TagStatus(props.TagStatus{Label: a, Status: "steelBlue"})
@@ -284,19 +266,10 @@ templ preview(entries []catalog.Entry) {
 		<div class="flex-1 min-w-0 overflow-auto bg-background-default-secondary" x-ref="canvas">
 			<div class="pv-canvas">
 				<div class="pv-stack">
-					<div class="pv-caption" :style="running ? '' : 'display:none'">Browser · WASM</div>
 					<div class="pv-paper shadow-xl" x-ref="paper">
 						<div class="pv-sheet" x-ref="sheet">
 							<iframe title="Preview" x-ref="frame" @load="fitPaper()"></iframe>
 							<div class="pv-overlay" x-ref="overlay"></div>
-						</div>
-					</div>
-				</div>
-				<div class="pv-stack" :style="running ? '' : 'display:none'">
-					<div class="pv-caption">Server · native</div>
-					<div class="pv-paper shadow-xl" x-ref="paper2">
-						<div class="pv-sheet" x-ref="sheet2">
-							<iframe title="Server render" x-ref="frame2" @load="fitPaper()"></iframe>
 						</div>
 					</div>
 				</div>
@@ -305,7 +278,7 @@ templ preview(entries []catalog.Entry) {
 	</div>
 }
 
-// options is the popover with the rendering, paper and benchmark settings.
+// options is the popover with the rendering and paper settings.
 templ options() {
 	@popui.Popover(props.Popover{ID: "options", Backdrop: true, Class: "w-[26rem]"}) {
 		<div class="flex flex-col gap-5">
@@ -334,9 +307,6 @@ templ options() {
 					Attributes: templ.Attributes{"x-model": "window", "@change": "fitPaper()"},
 				})
 				@popui.Checkbox(props.Checkbox{Variant: props.CheckboxVariantSwitch, Name: "margins", Label: "Show print margins", Attributes: templ.Attributes{"x-model": "margins", "@change": "fitPaper()"}})
-			}
-			@popui.Fieldset(props.Fieldset{Legend: "Benchmark", Variant: props.FieldsetVariantCard}) {
-				@popui.Input(props.Input{Label: "Rounds", Type: "number", Attributes: templ.Attributes{"x-model.number": "rounds", "min": "1", "max": "20"}})
 			}
 			@popui.ButtonGroup(props.ButtonGroup{Align: props.ButtonGroupAlignRight}) {
 				@popui.Button(props.Button{Variant: props.ButtonVariantSecondary, PopoverTarget: "options", PopoverTargetAction: "hide"}) {

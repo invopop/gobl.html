@@ -2,10 +2,7 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"net/http"
-	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -20,15 +17,10 @@ import (
 
 const examplesDir = "examples"
 
-// previewerHandler serves the previewer at /: the page, the example catalog,
-// the raw example files and the WebAssembly renderer. The .wasm is compiled
-// on first request and kept for the life of the process, so restarting the
-// server (as air does) picks up changes.
+// previewerHandler serves the previewer at /: the page, the example catalog
+// and the raw example files. The examples themselves render through the
+// /:filename route the serve command registers.
 type previewerHandler struct {
-	wasmOnce sync.Once
-	wasmDir  string
-	wasmErr  error
-
 	catalogOnce sync.Once
 	entries     []catalog.Entry
 }
@@ -45,8 +37,6 @@ func (p *previewerHandler) register(e *echo.Echo) {
 	})
 	e.GET("/api/catalog", p.catalog)
 	e.GET("/api/examples/:filename", p.example)
-	e.GET("/wasm/gobl.html.wasm", p.wasm)
-	e.GET("/wasm/wasm_exec.js", p.execJS)
 }
 
 func (p *previewerHandler) index(c echo.Context) error {
@@ -82,40 +72,4 @@ func (p *previewerHandler) example(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusNotFound)
 	}
 	return c.File(filepath.Join(examplesDir, fn))
-}
-
-// build compiles the renderer to a temporary directory once.
-func (p *previewerHandler) build() (string, error) {
-	p.wasmOnce.Do(func() {
-		dir, err := os.MkdirTemp("", "gobl.html-wasm-")
-		if err != nil {
-			p.wasmErr = err
-			return
-		}
-		cmd := exec.Command("go", "build", "-trimpath", "-ldflags=-s -w", "-o", filepath.Join(dir, "gobl.html.wasm"), "./wasm")
-		cmd.Env = append(os.Environ(), "GOOS=js", "GOARCH=wasm")
-		if out, err := cmd.CombinedOutput(); err != nil {
-			p.wasmErr = fmt.Errorf("building wasm: %w\n%s", err, out)
-			return
-		}
-		p.wasmDir = dir
-	})
-	return p.wasmDir, p.wasmErr
-}
-
-func (p *previewerHandler) wasm(c echo.Context) error {
-	dir, err := p.build()
-	if err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
-	}
-	c.Response().Header().Set(echo.HeaderContentType, "application/wasm")
-	return c.File(filepath.Join(dir, "gobl.html.wasm"))
-}
-
-func (p *previewerHandler) execJS(c echo.Context) error {
-	root, err := exec.Command("go", "env", "GOROOT").Output()
-	if err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, "locating GOROOT: "+err.Error())
-	}
-	return c.File(filepath.Join(strings.TrimSpace(string(root)), "lib", "wasm", "wasm_exec.js"))
 }
