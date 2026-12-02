@@ -245,6 +245,12 @@ func describe(ctx context.Context, path string, render Renderer) (Entry, error) 
 	}
 	if strings.Contains(name, ".snippets.") {
 		e.Snippets = ExampleSnippets
+		// The previewer's options cannot rebuild the set from the plain
+		// document, unlike a hidden or void variant, so the entry is kept
+		// apart when folding.
+		if e.same != "" {
+			e.same += " snippets"
+		}
 	}
 	e.Locale = LocaleFromName(name)
 

@@ -89,6 +89,7 @@ func TestFold(t *testing.T) {
 	assert.Less(t, len(folded), len(entries), "variants that render the same page fold away")
 	assert.True(t, files["es-verifactu-invoice-full.json"], "the plain name stays")
 	assert.False(t, files["es-verifactu-invoice-full.hidden.json"], "its hidden variant folds into it")
+	assert.True(t, files["es-verifactu-invoice-full.snippets.json"], "its snippets variant stays, as no option rebuilds the set")
 	assert.True(t, files["es-tbai-invoice.json"] && files["es-verifactu-invoice.json"], "same document, different stamps: both stay")
 	assert.True(t, files["es-noverifactu-invoice.json"], "same stamp provider, different QR: stays")
 }
