@@ -138,10 +138,6 @@ function previewer() {
       if (this.selected && !vis.some((e) => e.file === this.selected)) this.selected = null;
       if (!this.selected && vis.length) this.selected = vis[0].file;
     },
-    countLabel() {
-      const n = this.visible.length;
-      return n === this.entries.length ? `${n} examples` : `${n} of ${this.entries.length}`;
-    },
 
     // ---- Selection ---------------------------------------------------
     get current() {
