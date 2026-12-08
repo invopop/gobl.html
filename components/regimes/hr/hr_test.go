@@ -6,15 +6,16 @@ import (
 	"github.com/invopop/gobl.html/internal"
 	"github.com/invopop/gobl/bill"
 	"github.com/invopop/gobl/cbc"
+	"github.com/invopop/gobl/org"
 	"github.com/invopop/gobl/tax"
 	"github.com/stretchr/testify/assert"
 )
 
 func fiscalizedInvoice(series, code cbc.Code, ext tax.Extensions) internal.Document {
 	return internal.DocumentFor(&bill.Invoice{
-		Series: series,
-		Code:   code,
-		Tax:    &bill.Tax{Ext: ext},
+		Series:   series,
+		Code:     code,
+		Supplier: &org.Party{Name: "Invopop d.o.o.", Ext: ext},
 	})
 }
 
@@ -47,7 +48,11 @@ func TestInvoiceNumber(t *testing.T) {
 	})
 
 	t.Run("not fiscalized", func(t *testing.T) {
-		doc := internal.DocumentFor(&bill.Invoice{Series: "INV", Code: "1001"})
+		doc := internal.DocumentFor(&bill.Invoice{
+			Series:   "INV",
+			Code:     "1001",
+			Supplier: &org.Party{Name: "Invopop S.L."},
+		})
 		assert.Empty(t, InvoiceNumber(doc))
 	})
 }

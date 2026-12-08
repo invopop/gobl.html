@@ -7,9 +7,9 @@ import (
 	"github.com/invopop/gobl/cbc"
 )
 
-// Extensions that gobl.hr.fiskal's addon/fiskal package requires on a B2C
-// invoice fiscalized with CIS. Copied, like the stamp keys, until that
-// package can be imported.
+// Extensions that gobl.hr.fiskal's addon/fiskal package requires on the
+// supplier of a B2C invoice fiscalized with CIS. Copied, like the stamp
+// keys, until that package can be imported.
 const (
 	extKeyPremises cbc.Key = "hr-fiskal-premises"
 	extKeyDevice   cbc.Key = "hr-fiskal-device"
@@ -25,8 +25,9 @@ const (
 // receipt carries the device label whichever counter numbers it.
 func InvoiceNumber(doc internal.Document) string {
 	code := doc.GetCode()
-	premises := doc.GetExt().Get(extKeyPremises)
-	device := doc.GetExt().Get(extKeyDevice)
+	labels := doc.GetSupplier().Ext
+	premises := labels.Get(extKeyPremises)
+	device := labels.Get(extKeyDevice)
 	if code == cbc.CodeEmpty || premises == cbc.CodeEmpty || device == cbc.CodeEmpty {
 		return ""
 	}
