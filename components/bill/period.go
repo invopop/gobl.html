@@ -14,6 +14,12 @@ const (
 	periodUntilKey = "period.until"
 )
 
+// Arguments expected by the period translations.
+const (
+	periodStartArg = "start"
+	periodEndArg   = "end"
+)
+
 // periodSingleDate provides the date to show for periods that cover a single
 // day, or nil if the period is open-ended or spans more than one day.
 func periodSingleDate(p *cal.Period) *cal.Date {
@@ -34,9 +40,9 @@ func periodOpenText(ctx context.Context, p *cal.Period) string {
 	case p == nil:
 		return ""
 	case p.Start != nil && p.End == nil:
-		return i18n.T(ctx, periodFromKey, i18n.M{"start": t.Localize(ctx, p.Start)})
+		return i18n.T(ctx, periodFromKey, i18n.M{periodStartArg: t.Localize(ctx, p.Start)})
 	case p.Start == nil && p.End != nil:
-		return i18n.T(ctx, periodUntilKey, i18n.M{"end": t.Localize(ctx, p.End)})
+		return i18n.T(ctx, periodUntilKey, i18n.M{periodEndArg: t.Localize(ctx, p.End)})
 	}
 	return ""
 }
@@ -60,7 +66,7 @@ func periodText(ctx context.Context, p *cal.Period, rangeKey string) string {
 		return ""
 	}
 	return i18n.T(ctx, rangeKey, i18n.M{
-		"start": t.Localize(ctx, p.Start),
-		"end":   t.Localize(ctx, p.End),
+		periodStartArg: t.Localize(ctx, p.Start),
+		periodEndArg:   t.Localize(ctx, p.End),
 	})
 }
