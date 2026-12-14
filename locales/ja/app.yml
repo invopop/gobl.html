@@ -1,0 +1,282 @@
+# Use "Sentence case" for all labels, as opposed to "Title Case".
+ja:
+  page: "%{count} ページ中 %{page} ページ"
+
+  billing:
+    invoice: &invoice
+      title:
+        standard: "請求書"
+        standard-simplified: "簡易請求書"
+        proforma: "プロフォーマ請求書"
+        corrective: "訂正請求書"
+        credit-note: "クレジットノート"
+        debit-note: "デビットノート"
+        adjustment: "調整請求書"
+        other: "書類"
+        paid: "支払済"
+        void: "無効"
+        self-billed: "仕入側作成"
+        untdid:
+          "325": "プロフォーマ請求書"
+          "380": "請求書"
+          "381": "クレジットノート"
+          "383": "デビットノート"
+          "384": "訂正請求書"
+          "326": "部分請求書"
+          "389": "仕入側作成請求書"
+          "261": "仕入側作成クレジットノート"
+          "386": "前払請求書"
+          "393": "ファクタリング請求書"
+          "396": "ファクタリング用クレジットノート"
+
+      summary: &summary
+        title: "概要"
+        issue_date: "発行日"
+        value_date: "起算日"
+        taxable_event: "課税対象取引"
+        taxable_event_date: "課税取引日"
+        tax_points:
+          issue: "発行日"
+          delivery: "納品日"
+          payment: "支払日"
+        operation_date: "取引日"
+        currency: "通貨"
+        currency_value: "%{desc} (%{code})"
+        preceding_document: "先行文書"
+        replaced_documents: "差替対象文書"
+        corrected_documents: "訂正対象文書"
+        order: "注文"
+        order_period: "期間"
+        order_period_label: "%{label}"
+        order_period_range: "%{start}～%{end}"
+        contract: "契約"
+
+      supplier:
+        title: "請求元"
+
+      customer:
+        title: "請求先"
+
+      receiver:
+        title: "納品先"
+        date: "納品日: %{date}"
+        period: "納品日: %{start}～%{end}"
+
+      lines: &lines
+        title: "明細"
+        i: "#"
+        ref: "品番"
+        description: "摘要"
+        quantity: "数量"
+        unit: "単位"
+        price: "単価"
+        discount: "値引"
+        charges: "追加料金"
+        total: "金額"
+        no_percent: "—"
+        exemption: "非課税等"
+        on_behalf_of: "代理対象"
+        period: "期間"
+        period_range: "%{start}～%{end}"
+
+      totals: &totals
+        sum: "小計"
+        discount: "値引"
+        charge: "追加料金"
+        title: "合計"
+        prices_include: "%{tax}込み"
+        total: "合計"
+        taxes: "税額"
+        total_with_tax: "税込合計"
+        retained_tax: "源泉徴収税額"
+        rounding: "端数処理"
+        total_to_pay: "お支払金額"
+        advance: "前払金"
+        due_sum: "請求残額"
+        exchange_rate: "%{to} への換算 (%{amount})"
+        carried_fwd: "次頁へ繰越"
+        brought_fwd: "前頁から繰越"
+
+      taxes:
+        title: "税"
+        category: "税目"
+        base: "課税対象額"
+        rate: "税率"
+        amount: "税額"
+        exemption: "非課税等"
+        no_percent: "—"
+
+      payment: &payment
+        title: "お支払い"
+        instructions: &payment_instructions
+          method: "支払方法"
+          ref: "参照番号"
+          ref_line: "参照番号: %{ref}"
+          amount: "金額"
+          description: "摘要"
+          bank_data: "お振込先"
+          card: "カード払い"
+          card_detail: "%{holder} 名義のカード（末尾 %{last4}）への支払い"
+          direct_debit: "口座振替"
+          mandate_ref: "口座振替の承認番号: %{ref}"
+          creditor: "債権者 ID: %{creditor}"
+          observations: "支払に関する備考"
+          bank_name: "銀行名: %{name}"
+          iban: "IBAN: %{iban}"
+          account_number: "口座番号: %{num}"
+          clearing: "清算コード: %{code}"
+          bic: "BIC: %{bic}"
+          online: "支払リンク"
+          methods:
+            card: "カード"
+            card+credit: "クレジットカード"
+            card+debit: "デビットカード"
+            credit-transfer: "銀行振込"
+            debit-transfer: "引落振替"
+            cash: "現金"
+            direct-debit: "口座振替"
+            online: "オンライン決済"
+            cheque: "小切手"
+        terms:
+          key: "支払条件"
+          notes: "支払条件の備考"
+          due_dates:
+            one: "支払期日"
+            other: "支払期日"
+          keys:
+            na: "指定なし"
+            end_of_month: "月末"
+            due_date: "支払期日"
+            deferred: "支払期日後"
+            proximo: "翌月"
+            instant: "請求書の受領時"
+            elective: "顧客が選択"
+            pending: "請求元が決定"
+            advanced: "支払済"
+            delivery: "納品時"
+
+      notes:
+        title: "備考"
+
+    payment:
+      <<: *invoice
+      title:
+        request: "支払依頼書"
+        advice: "支払通知書"
+        receipt: "領収書"
+        paid: "支払済"
+        void: "無効"
+
+      lines:
+        <<: *lines
+        document: "書類"
+
+      methods:
+        title: "支払方法"
+        date: "日付"
+        amount: "金額"
+        total: "支払済合計"
+        instructions: *payment_instructions
+
+    delivery:
+      <<: *invoice
+      title:
+        advice: "出荷通知書"
+        note: "納品書"
+        waybill: "送り状"
+        receipt: "受領書"
+
+      summary:
+        <<: *summary
+        despatch_date: "出荷日"
+        receive_date: "受領日"
+        preceding_document: "前の文書"
+
+      despatcher:
+        title: "出荷元"
+
+      receiver:
+        title: "受取人"
+
+      courier:
+        title: "運送業者"
+
+      tracking:
+        title: "追跡情報"
+        code: "追跡番号"
+        website: "追跡リンク"
+
+    order:
+      <<: *invoice
+      title:
+        purchase: "発注書"
+        sale: "受注書"
+        quote: "見積書"
+
+      summary:
+        <<: *summary
+        preceding_document: "前の文書"
+        contract: "契約"
+        period: "期間"
+
+      buyer:
+        title: "買主"
+
+      seller:
+        title: "売主"
+
+  org:
+    party:
+      tax_id: "%{label}: (%{country}) %{code}"
+      tax_id_no_country: "%{label}: %{code}"
+      person: "%{name}"
+      person_label: "%{label}: %{name}"
+      tel: "TEL: %{num}"
+      tel_label: "TEL: %{num} (%{label})"
+      email:
+        one: "メール: %{addr}"
+        other: "メール: %{addr}"
+      email_label: "%{addr} (%{label})"
+      website: "Web: %{url}"
+      website_label: "%{label}: %{url}"
+      po_box: "私書箱 %{po_box}"
+      labels:
+        default: "納税者番号"
+        ar: "CUIT"
+        au: "ABN"
+        co: "NIT"
+        de: "USt-IdNr."
+        es: "NIF"
+        fr: "TVA"
+        it: "P.IVA"
+        mx: "RFC"
+        pl: "NIP"
+        pt: "NIF"
+        ro: "CIF"
+        sg: "GST Reg No."
+      identity: "%{label}: %{code}"
+      identity_code: "識別コード"
+      identity_labels:
+        passport: "パスポート"
+      ext: "%{label}: %{value}"
+      ext_map:
+        co-dian-municipality: "市区町村"
+      reg:
+        capital: "資本金: %{amount}"
+        registration: "登記:"
+        book: "帳簿 %{id}"
+        volume: "巻 %{id}"
+        sheet: "葉 %{id}"
+        section: "部 %{id}"
+        page: "ページ %{id}"
+        entry: "記載 %{id}"
+    address:
+      label: "%{label}:"
+      country: "(%{country})"
+
+  regimes:
+    ro:
+      # Fiscal Code art. 319 alin. (20) lit. j): the VAT amount must be
+      # expressed in lei, so invoices issued in another currency also show
+      # the converted VAT total.
+      vat_in_currency: "%{to} 建て VAT"
