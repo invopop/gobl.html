@@ -1,6 +1,10 @@
 el:
   page: "Σελίδα %{page} από %{count}"
 
+  period:
+    from: "από %{start}"
+    until: "έως %{end}"
+
   billing:
     invoice: &invoice
       title:

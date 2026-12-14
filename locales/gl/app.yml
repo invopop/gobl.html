@@ -1,6 +1,10 @@
 gl:
   page: "Páxina %{page} de %{count}"
 
+  period:
+    from: "desde %{start}"
+    until: "ata %{end}"
+
   billing:
     invoice: &invoice
       title:

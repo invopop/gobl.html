@@ -1,6 +1,10 @@
 eu:
   page: "%{count}tik %{page}. orria"
 
+  period:
+    from: "%{start}(e)tik aurrera"
+    until: "%{end}(e)ra arte"
+
   billing:
     invoice: &invoice
       title:

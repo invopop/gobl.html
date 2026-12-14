@@ -1,6 +1,10 @@
 nl:
   page: "Pagina %{page} van %{count}"
 
+  period:
+    from: "vanaf %{start}"
+    until: "tot %{end}"
+
   billing:
     invoice: &invoice
       title:
