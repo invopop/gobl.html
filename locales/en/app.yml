@@ -2,6 +2,11 @@
 en:
   page: "Page %{page} of %{count}"
 
+  # Open-ended periods, with only a start or only an end date.
+  period:
+    from: "from %{start}"
+    until: "until %{end}"
+
   billing:
     invoice: &invoice
       title:

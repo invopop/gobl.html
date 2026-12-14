@@ -1,6 +1,10 @@
 ca:
   page: "Pàgina %{page} de %{count}"
 
+  period:
+    from: "des de %{start}"
+    until: "fins a %{end}"
+
   billing:
     invoice: &invoice
       title:

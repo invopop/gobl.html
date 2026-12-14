@@ -1,6 +1,10 @@
 fi:
   page: "Sivu %{page} / %{count}"
 
+  period:
+    from: "%{start} alkaen"
+    until: "%{end} asti"
+
   billing:
     invoice: &invoice
       title:

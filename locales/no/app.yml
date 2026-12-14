@@ -1,6 +1,10 @@
 no:
   page: "Side %{page} av %{count}"
 
+  period:
+    from: "fra %{start}"
+    until: "til %{end}"
+
   billing:
     invoice: &invoice
       title:

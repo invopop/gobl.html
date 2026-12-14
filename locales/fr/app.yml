@@ -1,5 +1,9 @@
 fr:
   page: "Page %{page} sur %{count}"
+
+  period:
+    from: "à partir du %{start}"
+    until: "jusqu'au %{end}"
   billing:
     invoice: &invoice
       title:
