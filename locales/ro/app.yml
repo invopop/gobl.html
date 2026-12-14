@@ -2,6 +2,10 @@
 ro:
   page: "Pagina %{page} din %{count}"
 
+  period:
+    from: "de la %{start}"
+    until: "până la %{end}"
+
   billing:
     invoice: &invoice
       title:

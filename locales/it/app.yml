@@ -1,5 +1,9 @@
 it:
   page: "Pagina %{page} di %{count}"
+
+  period:
+    from: "dal %{start}"
+    until: "fino al %{end}"
   billing:
     invoice: &invoice
       title:

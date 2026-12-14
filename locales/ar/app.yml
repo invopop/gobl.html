@@ -1,6 +1,10 @@
 ar:
   page: "الصفحة %{page} من %{count}"
 
+  period:
+    from: "من %{start}"
+    until: "حتى %{end}"
+
   billing:
     invoice: &invoice
       title:

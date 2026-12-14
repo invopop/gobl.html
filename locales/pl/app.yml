@@ -1,6 +1,10 @@
 pl:
   page: "Strona %{page} z %{count}"
 
+  period:
+    from: "od %{start}"
+    until: "do %{end}"
+
   billing:
     invoice: &invoice
       title:
