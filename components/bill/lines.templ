@@ -2,7 +2,6 @@ package bill
 
 import (
 	"fmt"
-	"github.com/invopop/ctxi18n/i18n"
 	"github.com/invopop/gobl.html/components/regimes/au"
 	"github.com/invopop/gobl.html/components/regimes/mx"
 	"github.com/invopop/gobl.html/internal"
@@ -353,7 +352,7 @@ templ linePeriod(p *cal.Period) {
 					@t.T(".period")
 				}
 			</span>
-			@t.T(".period_range", i18n.M{"start": t.Localize(ctx, p.Start), "end": t.Localize(ctx, p.End)})
+			{ periodText(ctx, p, ".period_range") }
 		</span>
 	}
 }

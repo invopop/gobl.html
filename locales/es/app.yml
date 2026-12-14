@@ -1,6 +1,10 @@
 es:
   page: "Página %{page} de %{count}"
 
+  period:
+    from: "desde %{start}"
+    until: "hasta %{end}"
+
   billing:
     invoice: &invoice
       title:

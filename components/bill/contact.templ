@@ -39,7 +39,19 @@ templ deliveryReceiver(dlv *bill.DeliveryDetails) {
 }
 
 templ deliveryDate(dlv *bill.DeliveryDetails) {
-	if dlv.Period != nil {
+	if d := periodSingleDate(dlv.Period); d != nil {
+		<div class="delivery-date">
+			@t.T(".receiver.date", i18n.M{
+				"date": t.Localize(ctx, d),
+			})
+		</div>
+	} else if txt := periodOpenText(ctx, dlv.Period); txt != "" {
+		<div class="delivery-date">
+			@t.T(".receiver.date", i18n.M{
+				"date": txt,
+			})
+		</div>
+	} else if dlv.Period != nil && dlv.Period.Start != nil {
 		<div class="delivery-date">
 			@t.T(".receiver.period", i18n.M{
 				"start": t.Localize(ctx, dlv.Period.Start),
