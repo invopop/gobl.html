@@ -6,7 +6,7 @@ require (
 	github.com/a-h/templ v0.3.1001
 	github.com/go-resty/resty/v2 v2.16.5
 	github.com/invopop/ctxi18n v0.9.0
-	github.com/invopop/gobl v0.512.0
+	github.com/invopop/gobl v0.513.0
 	github.com/invopop/gobl.ar.arca v0.0.3
 	github.com/invopop/gobl.co.dian v0.0.3
 	github.com/invopop/gobl.dev v0.507.3

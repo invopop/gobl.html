@@ -31,8 +31,8 @@ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/invopop/ctxi18n v0.9.0 h1:BIia4u4OngaHVn/7gvK0w6lccOXVtad8xU0KgJ+mnVA=
 github.com/invopop/ctxi18n v0.9.0/go.mod h1:1Osw+JGYA+anHt0Z4reF36r5FtGHYjGQ+m1X7keIhPc=
-github.com/invopop/gobl v0.512.0 h1:qcZ4WvbgUqp8UFjjQ80VPHhdPAZzjexnBaKEJmcml3o=
-github.com/invopop/gobl v0.512.0/go.mod h1:7xBxkslYmW2MdNvanWiVPUYIvR3Se+2dKLYA6Tg+A40=
+github.com/invopop/gobl v0.513.0 h1:bQtwnMCYlI8Tu6ANFSVrXhlfxs+0jZIz5Qgt9rmAo78=
+github.com/invopop/gobl v0.513.0/go.mod h1:7xBxkslYmW2MdNvanWiVPUYIvR3Se+2dKLYA6Tg+A40=
 github.com/invopop/gobl.ar.arca v0.0.3 h1:nf2nLHMP5G++N2LqxBXc56+G2jk1MlF8XWNFK3OSa0Q=
 github.com/invopop/gobl.ar.arca v0.0.3/go.mod h1:Q1c3unwx2Kin532Il0OPChiaC+32K5GtJtHWhU9I+rg=
 github.com/invopop/gobl.br.nfe v0.0.4 h1:/RWQEwP8pHej+8u6u/BNeLKjYZ4NyZJRjWGF2cPEZdo=

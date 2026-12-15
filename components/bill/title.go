@@ -6,6 +6,7 @@ import (
 
 	"github.com/invopop/ctxi18n/i18n"
 	"github.com/invopop/gobl.html/components/regimes/au"
+	"github.com/invopop/gobl.html/components/regimes/hr"
 	"github.com/invopop/gobl.html/internal"
 )
 
@@ -18,7 +19,10 @@ func DocumentTitle(ctx context.Context, doc internal.Document) string {
 	if label == "" {
 		label = invoiceTitleLabel(ctx, doc)
 	}
-	code := doc.GetSeries().Join(doc.GetCode()).String()
+	code := hr.InvoiceNumber(doc)
+	if code == "" {
+		code = doc.GetSeries().Join(doc.GetCode()).String()
+	}
 	return strings.TrimSpace(label + " " + code)
 }
 
