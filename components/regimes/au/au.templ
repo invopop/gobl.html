@@ -89,7 +89,7 @@ templ SummaryPrecedingRows(doc internal.Document) {
 				</span>
 				for _, pre := range inv.Preceding {
 					<span class="value">
-						{ pre.Series.Join(pre.Code).String() }
+						{ internal.JoinCode(ctx, doc, pre.Series, pre.Code) }
 						if pre.IssueDate != nil {
 							{ " · " }
 							<span class="date">

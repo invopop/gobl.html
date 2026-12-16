@@ -31,6 +31,7 @@ func TestParamsOptions(t *testing.T) {
 			"hide": "payment,notes",
 			"thousands_separator": ".",
 			"decimal_mark": ",",
+			"series_separator": "/",
 			"void": true,
 			"embed_assets": true
 		}`), p))
@@ -46,6 +47,7 @@ func TestParamsOptions(t *testing.T) {
 			goblhtml.WithHide("payment", "notes"),
 			goblhtml.WithThousandsSeparator("."),
 			goblhtml.WithDecimalMark(","),
+			goblhtml.WithSeriesSeparator("/"),
 			goblhtml.WithVoid(true),
 			goblhtml.WithEmbeddedAssets(),
 		)
