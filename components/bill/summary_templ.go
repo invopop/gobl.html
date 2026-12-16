@@ -500,9 +500,9 @@ func summaryOrderingRows(ord *bill.Ordering) templ.Component {
 								return templ_7745c5c3_Err
 							}
 							var templ_7745c5c3_Var14 string
-							templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(purchase.Series.Join(purchase.Code).String())
+							templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(internal.JoinCode(ctx, internal.DocumentFrom(ctx), purchase.Series, purchase.Code))
 							if templ_7745c5c3_Err != nil {
-								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/bill/summary.templ`, Line: 164, Col: 54}
+								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/bill/summary.templ`, Line: 164, Col: 92}
 							}
 							_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 							if templ_7745c5c3_Err != nil {
@@ -570,9 +570,9 @@ func summaryOrderingRows(ord *bill.Ordering) templ.Component {
 								return templ_7745c5c3_Err
 							}
 							var templ_7745c5c3_Var16 string
-							templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(contract.Series.Join(contract.Code).String())
+							templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(internal.JoinCode(ctx, internal.DocumentFrom(ctx), contract.Series, contract.Code))
 							if templ_7745c5c3_Err != nil {
-								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/bill/summary.templ`, Line: 184, Col: 54}
+								return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/bill/summary.templ`, Line: 184, Col: 92}
 							}
 							_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 							if templ_7745c5c3_Err != nil {

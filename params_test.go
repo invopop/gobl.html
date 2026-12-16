@@ -33,6 +33,7 @@ func TestParamsOptions(t *testing.T) {
 			"snippets": [{"at": "taxes", "mode": "after", "html": "<p>{{ .Number }}</p>"}],
 			"thousands_separator": ".",
 			"decimal_mark": ",",
+			"series_separator": "/",
 			"void": true,
 			"embed_assets": true
 		}`), p))
@@ -49,6 +50,7 @@ func TestParamsOptions(t *testing.T) {
 			goblhtml.WithSnippets(display.Snippets{{At: display.KeyTaxes, Mode: display.ModeAfter, HTML: "<p>{{ .Number }}</p>"}}),
 			goblhtml.WithThousandsSeparator("."),
 			goblhtml.WithDecimalMark(","),
+			goblhtml.WithSeriesSeparator("/"),
 			goblhtml.WithVoid(true),
 			goblhtml.WithEmbeddedAssets(),
 		)

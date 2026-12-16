@@ -47,6 +47,9 @@ type Params struct {
 	ThousandsSeparator string `json:"thousands_separator,omitempty" query:"thousands_separator"`
 	// DecimalMark overrides the currency's decimal mark.
 	DecimalMark string `json:"decimal_mark,omitempty" query:"decimal_mark"`
+	// SeriesSeparator is the character shown between a document's series and
+	// code; see WithSeriesSeparator.
+	SeriesSeparator string `json:"series_separator,omitempty" query:"series_separator"`
 	// Void marks the document as void.
 	Void bool `json:"void,omitempty" query:"void"`
 	// Sandbox marks the document as a sandbox test.
@@ -135,6 +138,9 @@ func (p *Params) Options() []Option {
 	}
 	if p.DecimalMark != "" {
 		opts = append(opts, WithDecimalMark(p.DecimalMark))
+	}
+	if p.SeriesSeparator != "" {
+		opts = append(opts, WithSeriesSeparator(p.SeriesSeparator))
 	}
 	if p.Void {
 		opts = append(opts, WithVoid(true))

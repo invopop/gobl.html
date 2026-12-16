@@ -147,7 +147,7 @@ a variable that does not exist fails validation and rendering.
 | --- | --- |
 | `.Code` | Document code |
 | `.Series` | Document series, or empty |
-| `.Number` | Series and code joined as the title shows them |
+| `.Number` | Series and code joined as the title shows them, with the render's series separator |
 | `.IssueDate` | Issue date |
 | `.DueDate` | First due date of the invoice's payment terms, or empty |
 | `.TotalPayable` | Total payable with its currency, before advances |

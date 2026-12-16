@@ -294,7 +294,9 @@ func TestSnippetVariables(t *testing.T) {
 			goblhtml.WithCalFormatter("02/01/2006", "", nil),
 			goblhtml.WithThousandsSeparator(","),
 			goblhtml.WithDecimalMark("."),
+			goblhtml.WithSeriesSeparator("/"),
 		)
+		assert.Contains(t, out, "<li>number=SNIP/FAKE20220001</li>")
 		assert.Contains(t, out, "<li>issued=01/02/2022</li>")
 		assert.Contains(t, out, "<li>due=15/03/2022</li>")
 		assert.Contains(t, out, "<li>payable=€45,110.38</li>")

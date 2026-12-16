@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"github.com/invopop/gobl"
-	htmlbill "github.com/invopop/gobl.html/components/bill"
 	"github.com/invopop/gobl.html/components/t"
 	"github.com/invopop/gobl.html/display"
 	"github.com/invopop/gobl.html/internal"
@@ -23,7 +22,7 @@ func snippetVars(ctx context.Context, env *gobl.Envelope) *display.Vars {
 	v := &display.Vars{
 		Code:     doc.GetCode().String(),
 		Series:   doc.GetSeries().String(),
-		Number:   htmlbill.DocumentNumber(doc),
+		Number:   internal.JoinCode(ctx, doc, doc.GetSeries(), doc.GetCode()),
 		Currency: doc.GetCurrency().String(),
 	}
 	if d := doc.GetIssueDate(); !d.IsZero() {

@@ -63,6 +63,10 @@ type Opts struct {
 	// or similar should be rendered as adjustments to the original invoice, as
 	// required in certain jurisdictions.
 	AdjustmentMode bool
+	// SeriesSeparator is the character shown between a document's series
+	// and code. Empty means the default, and SeriesSeparatorNone joins them
+	// without any separator.
+	SeriesSeparator string
 	// Hide lists the keys of the document sections to hide using CSS.
 	Hide []string
 	// Snippets are the HTML snippets to place at the document's anchors,

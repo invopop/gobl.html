@@ -180,6 +180,21 @@ func WithHide(keys ...string) Option {
 	}
 }
 
+// WithSeriesSeparator sets the character shown between the series and the
+// code of a document, such as "/" for "INV/001". The default is "-", and
+// SeriesSeparatorNone joins them without a separator. Nothing is added when
+// the document has no series, and the setting is ignored when the regime
+// requires a specific format, as Portugal does.
+func WithSeriesSeparator(sep string) Option {
+	return func(o *internal.Opts) {
+		o.SeriesSeparator = sep
+	}
+}
+
+// SeriesSeparatorNone is the value for WithSeriesSeparator that joins the
+// series and the code without a separator.
+const SeriesSeparatorNone = internal.SeriesSeparatorNone
+
 // HideKeys provides the list of section keys supported by WithHide.
 func HideKeys() []string {
 	return components.HideKeys()
