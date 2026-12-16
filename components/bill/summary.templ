@@ -158,7 +158,7 @@ templ summaryOrderingRows(ord *bill.Ordering) {
 			for _, purchase := range ord.Purchases {
 				if purchase != nil {
 					<span class="value">
-						{ purchase.Series.Join(purchase.Code).String() }
+						{ internal.JoinCode(ctx, internal.DocumentFrom(ctx), purchase.Series, purchase.Code) }
 						if purchase.IssueDate != nil {
 							{ " · " }
 							<span class="date">
@@ -178,7 +178,7 @@ templ summaryOrderingRows(ord *bill.Ordering) {
 			for _, contract := range ord.Contracts {
 				if contract != nil {
 					<span class="value">
-						{ contract.Series.Join(contract.Code).String() }
+						{ internal.JoinCode(ctx, internal.DocumentFrom(ctx), contract.Series, contract.Code) }
 						if contract.IssueDate != nil {
 							{ " · " }
 							<span class="date">

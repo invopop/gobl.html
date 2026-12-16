@@ -18,7 +18,7 @@ func DocumentTitle(ctx context.Context, doc internal.Document) string {
 	if label == "" {
 		label = invoiceTitleLabel(ctx, doc)
 	}
-	code := doc.GetSeries().Join(doc.GetCode()).String()
+	code := internal.JoinCode(ctx, doc, doc.GetSeries(), doc.GetCode())
 	return strings.TrimSpace(label + " " + code)
 }
 

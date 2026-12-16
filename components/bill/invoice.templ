@@ -102,14 +102,7 @@ templ titleCode(doc internal.Document) {
 }
 
 templ joinCode(doc internal.Document, series, code cbc.Code) {
-	@utils.Coalesce(
-		pt.JoinCode(doc, series, code),
-		defaultJoinCode(doc, series, code),
-	)
-}
-
-templ defaultJoinCode(_ internal.Document, series, code cbc.Code) {
-	{ series.Join(code).String() }
+	{ internal.JoinCode(ctx, doc, series, code) }
 }
 
 templ titleType(doc internal.Document) {
