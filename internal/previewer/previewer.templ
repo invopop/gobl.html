@@ -1,0 +1,319 @@
+package previewer
+
+import (
+	"strings"
+
+	"github.com/invopop/gobl.html/internal/catalog"
+	"github.com/invopop/icons"
+	"github.com/invopop/popui.go"
+	"github.com/invopop/popui.go/classes"
+	"github.com/invopop/popui.go/props"
+)
+
+// Page renders the previewer. The catalog is embedded as JSON for the Alpine
+// component in previewer.js, which filters the server-rendered rows and
+// shows the selected example as the server renders it.
+templ Page(entries []catalog.Entry) {
+	{{ groups := Groups(entries) }}
+	@popui.App(props.App{
+		Title:        "gobl.html previewer",
+		FillViewport: true,
+		Data:         "previewer()",
+		Head:         pageStyle(),
+		Scripts: []props.Script{
+			{Src: "/previewer.js"},
+		},
+	}) {
+		@templ.JSONScript("catalog", entries)
+		@sidebar(groups)
+		@popui.Header(props.Header{}) {
+			@popui.Select(props.Select{
+				Class:      "w-44",
+				Options:    LocaleOptions(),
+				Attributes: templ.Attributes{"x-model": "params.locale", "title": "Rendering locale; default keeps the example's own"},
+			})
+			@popui.Select(props.Select{
+				Class: "w-36",
+				Options: []props.SelectOption{
+					{Value: "", Label: "A4"},
+					{Value: "Letter", Label: "Letter"},
+					{Value: "DIN5008", Label: "DIN 5008"},
+				},
+				Attributes: templ.Attributes{"x-model": "params.layout", "@change": "layoutChanged()", "title": "Page layout"},
+			})
+			@popui.Select(props.Select{
+				Class: "w-28",
+				Options: []props.SelectOption{
+					{Value: "fit", Label: "Fit"},
+					{Value: "0.5", Label: "50%"},
+					{Value: "0.75", Label: "75%"},
+					{Value: "1", Label: "100%"},
+					{Value: "1.5", Label: "150%"},
+				},
+				Attributes: templ.Attributes{"x-model": "zoom", "@change": "fitPaper()", "title": "Zoom"},
+			})
+			@popui.Button(props.Button{
+				Variant:       props.ButtonVariantSecondary,
+				Size:          props.ButtonSizeLarge,
+				Class:         "min-h-8.5", // the selects' height
+				PopoverTarget: "options",
+			}) {
+				@icons.Sliders()
+				Options
+			}
+		}
+		@popui.Main(props.Main{Class: "flex-row gap-0 overflow-hidden justify-start"}) {
+			@list(entries, groups)
+			@preview(entries)
+		}
+		@options()
+	}
+}
+
+// pageStyle holds the styles for the parts PopUI has no component for: the
+// paper sheet, its overlays and the selected row. Colors come from the
+// PopUI tokens.
+templ pageStyle() {
+	<style>
+		[data-row][data-selected] { background: var(--color-background-selected-default); }
+		[data-row]:hover { background: var(--color-background-default-secondary); }
+		[data-row][data-selected]:hover { background: var(--color-background-selected-default); }
+		.pv-canvas { display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 28px 28px 56px; min-height: 100%; }
+		.pv-stack { display: flex; flex-direction: column; align-items: center; }
+		.pv-paper { position: relative; flex: none; background: #fff; }
+		.pv-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+		.pv-sheet iframe { display: block; border: 0; background: #fff; }
+		.pv-overlay { position: absolute; inset: 0; pointer-events: none; }
+		.pv-break { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--color-border-default-secondary); }
+		.pv-break span { position: absolute; right: 0; top: -1px; transform: translateY(-100%); padding: 1px 6px; font-size: 10px; color: var(--color-foreground-default-tertiary); background: rgba(255,255,255,.85); }
+		.pv-window { position: absolute; border: 1.5px dashed var(--color-border-selected-bold); background: var(--color-background-selected-default); border-radius: 1mm; }
+		.pv-window span { position: absolute; left: 0; top: -1.5px; transform: translateY(-100%); font-size: 10px; color: var(--color-foreground-selected); white-space: nowrap; }
+		.pv-fold { position: absolute; left: 0; width: 6mm; border-top: 1px solid var(--color-foreground-default-secondary); }
+		.pv-fold.punch { width: 9mm; }
+		.pv-edge { position: absolute; inset: 0; margin: 10mm 10mm 20mm; border: 1px dashed var(--color-border-critical-bold); opacity: .5; }
+	</style>
+}
+
+// search is the input at the top of the list; "/" focuses it from anywhere.
+templ search() {
+	@popui.Input(props.Input{
+		Size:        props.InputSizeSmall,
+		Placeholder: "Search",
+		Icon:        icons.Search(),
+		Attributes:  templ.Attributes{"x-model": "q", "x-ref": "q", "autocomplete": "off"},
+	})
+}
+
+// sidebar lists the countries; the one chosen scopes the list and the
+// filter under the search. "All countries" is the first entry.
+templ sidebar(groups []Group) {
+	@popui.Sidebar(props.Sidebar{}) {
+		@popui.SidebarHeader() {
+			@icons.Gobl()
+			<span>gobl.html</span>
+			<span class="text-foreground-default-tertiary font-normal">previewer</span>
+		}
+		@popui.SidebarContent() {
+			@popui.SidebarSection(props.SidebarSection{Title: "Countries"}) {
+				@countryItem("", "All countries")
+				for _, f := range group(groups, "country").Facets {
+					@countryItem(f.Value, f.Label)
+				}
+			}
+		}
+	}
+}
+
+templ countryItem(code, label string) {
+	@popui.SidebarItem(props.SidebarItem{
+		Href: "#",
+		Attributes: templ.Attributes{
+			":class":         "isOn('country', '" + code + "') ? 'bg-background-default-secondary' : ''",
+			"@click.prevent": "choose('country', '" + code + "')",
+		},
+	}) {
+		if code != "" {
+			@popui.Image(props.Image{Src: FlagURL(code), Alt: strings.ToUpper(code), Class: "w-3.5 h-2.5 rounded-[1.5px] shrink-0"})
+		} else {
+			@icons.World()
+		}
+		{ label }
+	}
+}
+
+// filter is the single select under the search: one choice across the
+// document kinds, addons and content tags, so picking one replaces the
+// other. Counts and availability follow the country and the search.
+templ filter(groups []Group) {
+	<div class="flex items-center gap-2">
+		<select
+			class={ classes.FormField(), "flex-1 min-w-0 pl-2 pr-9 truncate", classes.FormFieldState(false) }
+			data-select-arrow
+			:value="filterValue()"
+			@change="chooseFilter($event.target.value)"
+			title="Filter by document, addon or content"
+		>
+			<option value="">All examples</option>
+			for _, g := range groups {
+				if g.Key != "country" {
+					<optgroup label={ g.Title }>
+						for _, f := range g.Facets {
+							<option
+								value={ g.Key + ":" + f.Value }
+								:hidden={ "!available('" + g.Key + "', '" + f.Value + "')" }
+								x-text={ "'" + f.Label + " (' + count('" + g.Key + "', '" + f.Value + "') + ')'" }
+							>{ f.Label }</option>
+						}
+					</optgroup>
+				}
+			}
+		</select>
+		@popui.Button(props.Button{
+			Variant:    props.ButtonVariantTransparent,
+			Size:       props.ButtonSizeIconSmall,
+			Attributes: templ.Attributes{":disabled": "!hasFilters()", "@click": "clearAll()", "title": "Clear filters"},
+		}) {
+			@icons.Close()
+		}
+	</div>
+}
+
+// group finds a facet group by key.
+func group(groups []Group, key string) Group {
+	for _, g := range groups {
+		if g.Key == key {
+			return g
+		}
+	}
+	return Group{}
+}
+
+// list renders every example once; Alpine shows the ones the filters keep.
+templ list(entries []catalog.Entry, groups []Group) {
+	<div class="w-80 shrink-0 border-r border-border bg-background overflow-y-auto flex flex-col">
+		<div class="sticky top-0 p-2 flex flex-col gap-2 border-b border-border bg-background shrink-0">
+			@search()
+			@filter(groups)
+		</div>
+		<div :class="visible.length === 0 ? '' : 'hidden'" x-cloak>
+			@popui.PageState(props.PageState{Title: "Nothing matches", Description: "Loosen the filters or clear the search."})
+		</div>
+		<ul>
+			for _, e := range entries {
+				<li>
+					<a
+						href="#"
+						data-row
+						data-file={ e.File }
+						class="flex items-center gap-2 px-4 py-2 border-b border-border cursor-pointer min-w-0 text-base"
+						:class={ "isVisible('" + e.File + "') ? '' : 'hidden'" }
+						:data-selected={ "selected === '" + e.File + "' ? '' : null" }
+						@click.prevent={ "select('" + e.File + "')" }
+						title={ e.File }
+					>
+						if e.Country != "" {
+							@popui.Image(props.Image{Src: FlagURL(e.Country), Alt: strings.ToUpper(e.Country), Class: "w-3.5 h-2.5 rounded-[1.5px] shrink-0"})
+						}
+						<span class="truncate">{ Title(e.Title) }</span>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+}
+
+// Title capitalises the first letter of an example title.
+func Title(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
+}
+
+// preview holds the toolbar and the paper canvas.
+templ preview(entries []catalog.Entry) {
+	<div class="flex-1 min-w-0 flex flex-col">
+		// The header keeps two fixed rows so the layout never shifts between
+		// examples: title with the links and one line of description.
+		<div class="px-4 py-2 flex flex-col gap-1 border-b border-border bg-background shrink-0">
+			<div class="h-7 flex items-center gap-4">
+				<span class="font-medium truncate min-w-0 flex-1" x-text="currentTitle()"></span>
+				<span class="shrink-0 flex items-center gap-1">
+					<template x-if="current">
+						<span class="flex items-center gap-1">
+							@popui.Button(props.Button{Variant: props.ButtonVariantTransparent, Size: props.ButtonSizeSmall, Href: "#", Target: "_blank", Attributes: templ.Attributes{":href": "serverURL(current.file, 'html')"}}) {
+								HTML
+							}
+							@popui.Button(props.Button{Variant: props.ButtonVariantTransparent, Size: props.ButtonSizeSmall, Href: "#", Target: "_blank", Attributes: templ.Attributes{":href": "serverURL(current.file, 'pdf')"}}) {
+								PDF
+							}
+							@popui.Button(props.Button{Variant: props.ButtonVariantTransparent, Size: props.ButtonSizeSmall, Href: "#", Target: "_blank", Attributes: templ.Attributes{":href": "'/api/examples/' + current.file"}}) {
+								JSON
+							}
+						</span>
+					</template>
+				</span>
+			</div>
+			<div class="h-5 text-sm text-foreground-default-secondary truncate">
+				for _, e := range entries {
+					if e.Description != "" {
+						<span :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>{ e.Description }</span>
+					} else {
+						<span class="text-foreground-default-tertiary italic" :class={ "selected === '" + e.File + "' ? '' : 'hidden'" }>No description</span>
+					}
+				}
+			</div>
+		</div>
+		<div class="flex-1 min-w-0 overflow-auto bg-background-default-secondary" x-ref="canvas">
+			<div class="pv-canvas">
+				<div class="pv-stack">
+					<div class="pv-paper shadow-xl" x-ref="paper">
+						<div class="pv-sheet" x-ref="sheet">
+							<iframe title="Preview" x-ref="frame" @load="fitPaper()"></iframe>
+							<div class="pv-overlay" x-ref="overlay"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+// options is the popover with the rendering and paper settings.
+templ options() {
+	@popui.Popover(props.Popover{ID: "options", Backdrop: true, Class: "w-[26rem]"}) {
+		<div class="flex flex-col gap-5">
+			@popui.TitleGroup(props.TitleGroup{Title: "Options", Description: "Rendering parameters are sent to the renderer; paper settings only affect the preview."})
+			@popui.Fieldset(props.Fieldset{Legend: "Document", Variant: props.FieldsetVariantCard}) {
+				<div class="grid grid-cols-2 gap-3">
+					@popui.Input(props.Input{Label: "Date format", Placeholder: "%d/%m/%Y", Attributes: templ.Attributes{"x-model": "params.date_format"}})
+					@popui.Input(props.Input{Label: "Label", Attributes: templ.Attributes{"x-model": "params.label"}})
+					@popui.Input(props.Input{Label: "Watermark", Attributes: templ.Attributes{"x-model": "params.watermark"}})
+					@popui.Input(props.Input{Label: "Hide", Placeholder: "notes,footer.branding", Attributes: templ.Attributes{"x-model": "params.hide"}})
+				</div>
+				@popui.OptionGroup() {
+					@popui.Checkbox(props.Checkbox{Variant: props.CheckboxVariantSwitch, Name: "void", Label: "Void", Attributes: templ.Attributes{"x-model": "params.void"}})
+					@popui.Checkbox(props.Checkbox{Variant: props.CheckboxVariantSwitch, Name: "sandbox", Label: "Sandbox", Attributes: templ.Attributes{"x-model": "params.sandbox"}})
+					@popui.Checkbox(props.Checkbox{Variant: props.CheckboxVariantSwitch, Name: "adjustment", Label: "Adjustment mode", Description: "Render credit and debit notes as adjustments", Attributes: templ.Attributes{"x-model": "params.adjustment_mode"}})
+				}
+			}
+			@popui.Fieldset(props.Fieldset{Legend: "Paper", Variant: props.FieldsetVariantCard}) {
+				@popui.Select(props.Select{
+					Label: "Envelope window",
+					Options: []props.SelectOption{
+						{Value: "", Label: "Off"},
+						{Value: "A", Label: "DIN 5008 Form A"},
+						{Value: "B", Label: "DIN 5008 Form B"},
+					},
+					Attributes: templ.Attributes{"x-model": "window", "@change": "fitPaper()"},
+				})
+				@popui.Checkbox(props.Checkbox{Variant: props.CheckboxVariantSwitch, Name: "margins", Label: "Show print margins", Attributes: templ.Attributes{"x-model": "margins", "@change": "fitPaper()"}})
+			}
+			@popui.ButtonGroup(props.ButtonGroup{Align: props.ButtonGroupAlignRight}) {
+				@popui.Button(props.Button{Variant: props.ButtonVariantSecondary, PopoverTarget: "options", PopoverTargetAction: "hide"}) {
+					Done
+				}
+			}
+		</div>
+	}
+}
