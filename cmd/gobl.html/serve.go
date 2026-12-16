@@ -163,6 +163,9 @@ func (s *serveOpts) render(c echo.Context, req *options, env *gobl.Envelope, opt
 	if req.Negative != "" {
 		opts = append(opts, goblhtml.WithNegativeTemplate(req.Negative))
 	}
+	if req.SeriesSep != "" {
+		opts = append(opts, goblhtml.WithSeriesSeparator(req.SeriesSep))
+	}
 	if req.Hide != "" {
 		opts = append(opts, goblhtml.WithHide(strings.Split(req.Hide, ",")...))
 	}
@@ -191,6 +194,7 @@ type options struct {
 	Decimals       string      `query:"decimals"`
 	Negative       string      `query:"negative"`
 	Currency       string      `query:"currency"`
+	SeriesSep      string      `query:"series_separator"`
 	Hide           string      `query:"hide"`
 }
 
