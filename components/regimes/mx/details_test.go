@@ -53,6 +53,23 @@ func TestAdaptCustomer(t *testing.T) {
 		assert.Equal(t, "XAXX010101000", cus.TaxID.Code.String())
 		assert.Equal(t, "616", cus.Ext.Get(cfdi.ExtKeyFiscalRegime).String())
 		assert.Equal(t, "S01", cus.Ext.Get(cfdi.ExtKeyUse).String())
+		assert.Empty(t, cus.Addresses, "no place of issue to report")
+	})
+	t.Run("fiscal address is the place of issue", func(t *testing.T) {
+		inv := globalInvoice()
+		inv.Tax.Ext = inv.Tax.Ext.Set(cfdi.ExtKeyIssuePlace, "26015")
+		cus := AdaptCustomer(internal.DocumentFor(inv), nil)
+		require.Len(t, cus.Addresses, 1)
+		assert.Equal(t, "26015", cus.Addresses[0].Code.String())
+	})
+	t.Run("place of issue falls back on the supplier", func(t *testing.T) {
+		inv := globalInvoice()
+		inv.Supplier = &org.Party{
+			Ext: tax.ExtensionsOf(cbc.CodeMap{cfdi.ExtKeyIssuePlace: "44100"}),
+		}
+		cus := AdaptCustomer(internal.DocumentFor(inv), nil)
+		require.Len(t, cus.Addresses, 1)
+		assert.Equal(t, "44100", cus.Addresses[0].Code.String())
 	})
 	t.Run("existing customer is kept", func(t *testing.T) {
 		cus := &org.Party{Name: "Cliente"}

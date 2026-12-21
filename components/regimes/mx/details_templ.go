@@ -111,7 +111,7 @@ func AdaptCustomer(doc internal.Document, par *org.Party) *org.Party {
 	if !ok || !isGlobal(inv) {
 		return par
 	}
-	return &org.Party{
+	cus := &org.Party{
 		Name: genericCustomerName,
 		TaxID: &tax.Identity{
 			Country: l10n.MX.Tax(),
@@ -122,6 +122,24 @@ func AdaptCustomer(doc internal.Document, par *org.Party) *org.Party {
 			cfdi.ExtKeyUse:          cfdi.UseWithoutTaxEffects,
 		}),
 	}
+	// The receiver's fiscal address is reported as the place of issue.
+	if code := issuePlace(inv); code != cbc.CodeEmpty {
+		cus.Addresses = []*org.Address{{Code: code}}
+	}
+	return cus
+}
+
+// issuePlace provides the post code the invoice was issued from, looking at
+// the supplier when the invoice itself does not say, as the CFDI conversion
+// does.
+func issuePlace(inv *bill.Invoice) cbc.Code {
+	if inv.Tax != nil && inv.Tax.Ext.Has(cfdi.ExtKeyIssuePlace) {
+		return inv.Tax.Ext.Get(cfdi.ExtKeyIssuePlace)
+	}
+	if inv.Supplier != nil {
+		return inv.Supplier.Ext.Get(cfdi.ExtKeyIssuePlace)
+	}
+	return cbc.CodeEmpty
 }
 
 func isGlobal(inv *bill.Invoice) bool {
