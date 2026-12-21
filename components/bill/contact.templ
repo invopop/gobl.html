@@ -9,6 +9,8 @@ import (
 	"github.com/invopop/gobl.html/components/regimes/mx"
 	"github.com/invopop/gobl.html/components/t"
 	"github.com/invopop/gobl.html/components/regimes/pt"
+	"github.com/invopop/gobl.html/components/utils"
+	"github.com/invopop/gobl.html/display"
 	"github.com/invopop/gobl.html/internal"
 )
 
@@ -29,9 +31,11 @@ templ customer(doc internal.Document) {
 }
 
 templ deliveryReceiver(dlv *bill.DeliveryDetails) {
-	if dlv != nil {
-		@contact(dlv.Receiver, "receiver") {
-			@deliveryDate(dlv)
+	@utils.Section(display.KeyHeaderContactsDelivery) {
+		if dlv != nil {
+			@contact(dlv.Receiver, "receiver") {
+				@deliveryDate(dlv)
+			}
 		}
 	}
 }
