@@ -160,6 +160,9 @@ no:
       notes:
         title: "Merknader"
 
+      attachments:
+        title: "Vedlegg"
+
     payment:
       <<: *invoice
       title:
