@@ -6,6 +6,7 @@ import (
 	"github.com/invopop/gobl"
 	"github.com/invopop/gobl.html/components/regimes/au"
 	"github.com/invopop/gobl.html/components/regimes/it"
+	"github.com/invopop/gobl.html/components/regimes/mx"
 	"github.com/invopop/gobl.html/components/t"
 	"github.com/invopop/gobl.html/components/utils"
 	"github.com/invopop/gobl.html/internal"
@@ -80,6 +81,7 @@ templ summary(env *gobl.Envelope, inv *bill.Invoice) {
 				if inv.Tax != nil {
 					@summaryTaxExtRows(inv.Tax.Ext)
 				}
+				@mx.SummaryRows(inv)
 			</ul>
 		}
 	</section>
@@ -200,7 +202,7 @@ templ summaryTaxExtRows(ext tax.Extensions) {
 					{ label }
 				</span>
 				<span class="value">
-					{ ext.Get(k).String() }
+					{ mx.ExtValueText(k, ext.Get(k)) }
 				</span>
 			</li>
 		}

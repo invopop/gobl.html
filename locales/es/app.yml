@@ -54,6 +54,7 @@ es:
         order_period_range: "%{start} a %{end}"
         contract: "Contrato"
         ext_map:
+          mx-cfdi-doc-type: "Tipo de comprobante"
           mx-cfdi-issue-place: "Lugar de expedición"
           mx-cfdi-payment-method: "Método de pago"
 
@@ -254,6 +255,9 @@ es:
       ext: "%{label}: %{value}"
       ext_map:
         co-dian-municipality: "Municipio"
+        mx-cfdi-fiscal-regime: "Régimen fiscal"
+        mx-cfdi-post-code: "Lugar"
+        mx-cfdi-use: "Uso CFDI"
       reg:
         capital: "Capital social: %{amount}"
         registration: "Registro:"
