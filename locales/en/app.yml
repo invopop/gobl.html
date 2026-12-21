@@ -56,6 +56,7 @@ en:
         order_period_range: "%{start} to %{end}"
         contract: "Contract"
         ext_map:
+          mx-cfdi-doc-type: "Document type"
           mx-cfdi-issue-place: "Place of issue"
           mx-cfdi-payment-method: "Payment Method"
 
