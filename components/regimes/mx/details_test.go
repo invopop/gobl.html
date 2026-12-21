@@ -103,6 +103,16 @@ func TestPaymentMeansText(t *testing.T) {
 		inv.Totals = &bill.Totals{Due: &zero}
 		assert.Equal(t, "01 – Efectivo", paymentMeansText(inv))
 	})
+	t.Run("inverted credit note uses the largest advance", func(t *testing.T) {
+		inv := globalInvoice()
+		inv.Type = bill.InvoiceTypeCreditNote
+		inv.Payment = &bill.PaymentDetails{Advances: []*pay.Record{
+			{Amount: num.MakeAmount(-100, 2), Ext: tax.ExtensionsOf(cbc.CodeMap{cfdi.ExtKeyPaymentMeans: "03"})},
+			{Amount: num.MakeAmount(-900, 2), Ext: tax.ExtensionsOf(cbc.CodeMap{cfdi.ExtKeyPaymentMeans: "01"})},
+		}}
+		inv.Totals = &bill.Totals{Due: &zero}
+		assert.Equal(t, "01 – Efectivo", paymentMeansText(inv))
+	})
 	t.Run("unpaid invoice is to be defined", func(t *testing.T) {
 		inv := globalInvoice()
 		inv.Payment = &bill.PaymentDetails{Advances: advances}

@@ -168,9 +168,11 @@ func largestAdvance(inv *bill.Invoice) *pay.Record {
 	if inv.Payment == nil || len(inv.Payment.Advances) == 0 {
 		return nil
 	}
+	// Amounts are compared without their sign, as a credit note rendered in
+	// adjustment mode has been inverted and its advances are negative.
 	la := inv.Payment.Advances[0]
 	for _, a := range inv.Payment.Advances {
-		if a.Amount.Compare(la.Amount) == 1 {
+		if a.Amount.Abs().Compare(la.Amount.Abs()) == 1 {
 			la = a
 		}
 	}
