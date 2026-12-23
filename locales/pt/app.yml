@@ -89,6 +89,7 @@ pt:
         title: "Totais"
         prices_include: "%{tax} incluído"
         total: "Total"
+        total_without_tax: "Total sem imposto"
         taxes: "Imposto"
         total_with_tax: "Total com imposto"
         retained_tax: "Impostos retidos"

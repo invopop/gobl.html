@@ -157,6 +157,7 @@ func TestLabels(t *testing.T) {
 	t.Run("GST labels only when the invoice has GST", func(t *testing.T) {
 		doc := calculate(t, invoice(t, "100.00", standard()))
 		assert.Equal(t, "regimes.au.totals.gst", LabelKey(doc, "totals.taxes"))
+		assert.Equal(t, "regimes.au.totals.total_excl_gst", LabelKey(doc, "totals.total_without_tax"))
 		assert.Equal(t, "regimes.au.totals.amount_payable", LabelKey(doc, "totals.payable"))
 		assert.Equal(t, "regimes.au.lines.price_excl", LabelKey(doc, "lines.price"))
 		assert.Empty(t, LabelKey(calculate(t, invoice(t, "100.00")), "totals.taxes"))

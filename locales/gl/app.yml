@@ -92,6 +92,7 @@ gl:
         title: "Totais"
         prices_include: "%{tax} incluído"
         total: "Total"
+        total_without_tax: "Total sen impostos"
         taxes: "Imposto"
         total_with_tax: "Total con impostos"
         retained_tax: "Impostos retidos"

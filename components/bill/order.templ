@@ -179,7 +179,7 @@ templ orderTotals(ord *bill.Order, totals *bill.Totals) {
 					if !totals.Total.Equals(totals.Sum) {
 						<tr class="total">
 							<th>
-								@t.T(".total")
+								@t.T(".total_without_tax")
 							</th>
 							<td>
 								@t.LM(totals.Total)

@@ -88,6 +88,7 @@ no:
         title: "Totaler"
         prices_include: "Inkludert %{tax}"
         total: "Totalt"
+        total_without_tax: "Totalt ekskl. mva."
         taxes: "Mva."
         total_with_tax: "Totalt inkl. mva."
         retained_tax: "Tilbakeholdt skatt"

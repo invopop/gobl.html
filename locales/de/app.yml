@@ -88,6 +88,7 @@ de:
         title: "Summen"
         prices_include: "Inklusive %{tax}"
         total: "Gesamt"
+        total_without_tax: "Gesamt exkl. Steuern"
         taxes: "Steuern"
         total_with_tax: "Gesamt inkl. Steuern"
         retained_tax: "Einbehaltene Steuer"
