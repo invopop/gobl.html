@@ -88,6 +88,7 @@ nl:
         title: "Totalen"
         prices_include: "Inclusief %{tax}"
         total: "Totaal"
+        total_without_tax: "Totaal excl. btw"
         taxes: "Btw"
         total_with_tax: "Totaal incl. btw"
         retained_tax: "Ingehouden belasting"

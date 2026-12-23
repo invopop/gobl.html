@@ -192,6 +192,8 @@ func LabelKey(doc internal.Document, name string) string {
 			return "regimes.au.totals.gst_adjustment"
 		}
 		return "regimes.au.totals.gst"
+	case "totals.total_without_tax":
+		return "regimes.au.totals.total_excl_gst"
 	case "totals.total_with_tax":
 		return "regimes.au.totals.total_incl_gst"
 	case "totals.payable":

@@ -89,6 +89,7 @@ fi:
         title: "Summat"
         prices_include: "Sisältää %{tax}"
         total: "Yhteensä"
+        total_without_tax: "Yhteensä ilman veroa"
         taxes: "Vero"
         total_with_tax: "Yhteensä veroineen"
         retained_tax: "Pidätetty vero"

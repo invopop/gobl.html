@@ -92,6 +92,7 @@ ca:
         title: "Totals"
         prices_include: "%{tax} inclòs"
         total: "Total"
+        total_without_tax: "Total sense impostos"
         taxes: "Impost"
         total_with_tax: "Total amb impostos"
         retained_tax: "Impostos retinguts"

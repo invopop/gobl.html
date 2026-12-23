@@ -92,6 +92,7 @@ ar:
         title: "الإجماليات"
         prices_include: "يشمل %{tax}"
         total: "الإجمالي"
+        total_without_tax: "الإجمالي بدون الضريبة"
         taxes: "الضريبة"
         total_with_tax: "الإجمالي مع الضريبة"
         retained_tax: "الضريبة المقتطعة"

@@ -93,6 +93,7 @@ ro:
         title: "Totaluri"
         prices_include: "Include %{tax}"
         total: "Total"
+        total_without_tax: "Total net fără TVA"
         taxes: "TVA"
         total_with_tax: "Total cu TVA"
         retained_tax: "Impozit reținut"

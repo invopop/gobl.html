@@ -92,6 +92,7 @@ pl:
         title: "Sumy"
         prices_include_tax: "%{tax} wliczony"
         total: "Suma"
+        total_without_tax: "Suma bez podatku"
         taxes: "Podatek"
         total_with_tax: "Suma z podatkiem"
         retained_tax: "Podatek zatrzymany"

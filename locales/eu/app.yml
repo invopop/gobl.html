@@ -92,6 +92,7 @@ eu:
         title: "Guztira"
         prices_include: "%{tax} barne"
         total: "Guztira"
+        total_without_tax: "Guztira zergarik gabe"
         taxes: "Zerga"
         total_with_tax: "Guztira zergarekin"
         retained_tax: "Atxikitako zergak"

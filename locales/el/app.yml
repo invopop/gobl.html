@@ -90,6 +90,7 @@ el:
         title: "Σύνολα"
         prices_include: "Συμπεριλαμβάνεται %{tax}"
         total: "Σύνολο"
+        total_without_tax: "Σύνολο χωρίς φόρο"
         taxes: "Φόρος"
         total_with_tax: "Σύνολο με φόρο"
         retained_tax: "Φόρος παρακράτησης"

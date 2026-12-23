@@ -602,7 +602,7 @@ func orderTotals(ord *bill.Order, totals *bill.Totals) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = t.T(".total").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = t.T(".total_without_tax").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

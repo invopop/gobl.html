@@ -111,7 +111,7 @@ var knownGaps = map[string][]string{
 		"billing.*.totals.prices_include",
 		"country_names.KY",
 		"org.party.ext_map.co-dian-municipality"),
-	"pt": append(slices.Concat(adjustmentTitle, chequePayment, dueDatesPlural, personLabels, websiteLabels),
+	"pt": append(slices.Concat(chequePayment, dueDatesPlural, personLabels, websiteLabels),
 		"org.party.ext_map.co-dian-municipality"),
 }
 

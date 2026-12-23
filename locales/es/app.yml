@@ -93,6 +93,7 @@ es:
         title: "Totales"
         prices_include: "%{tax} incluido"
         total: "Total"
+        total_without_tax: "Total sin impuestos"
         taxes: "Impuesto"
         total_with_tax: "Total con impuestos"
         retained_tax: "Impuestos retenidos"

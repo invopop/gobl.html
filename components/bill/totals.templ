@@ -72,7 +72,7 @@ templ totalsBaseRows(inv *bill.Invoice, totals *bill.Totals) {
 	if !totals.Total.Equals(totals.Sum) {
 		<tr class="total">
 			<th>
-				@t.T(".total")
+				{ tl(ctx, "totals.total_without_tax", ".total_without_tax") }
 			</th>
 			<td>
 				@t.LM(totals.Total)

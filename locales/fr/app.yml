@@ -81,6 +81,7 @@ fr:
         title: "Totals"
         prices_include: "%{tax} incluse"
         total: "Total"
+        total_without_tax: "Total hors taxe"
         taxes: "Taxe"
         total_with_tax: "Total avec taxe"
         retained_tax: "Taxe retenue"

@@ -56,3 +56,30 @@ func TestAdvanceText(t *testing.T) {
 		}
 	})
 }
+
+func TestTotalWithoutTaxLabel(t *testing.T) {
+	locales := new(i18n.Locales)
+	require.NoError(t, locales.LoadWithDefault(srclocales.Content, "en"))
+
+	labelFor := func(code, key string) string {
+		l := locales.Get(i18n.Code(code))
+		require.NotNil(t, l)
+		return i18n.T(l.WithContext(context.Background()), "billing.invoice.totals."+key)
+	}
+
+	t.Run("names the total before tax", func(t *testing.T) {
+		assert.Equal(t, "Total without tax", labelFor("en", "total_without_tax"))
+		assert.Equal(t, "Total sin impuestos", labelFor("es", "total_without_tax"))
+		assert.Equal(t, "Total sem imposto", labelFor("pt", "total_without_tax"))
+	})
+
+	t.Run("differs from every other total in every locale", func(t *testing.T) {
+		for _, code := range srclocales.Codes() {
+			label := labelFor(code, "total_without_tax")
+			assert.NotContains(t, label, "!(MISSING", "locale %q", code)
+			for _, key := range []string{"sum", "total", "total_with_tax", "total_to_pay", "due_sum"} {
+				assert.NotEqual(t, labelFor(code, key), label, "locale %q, key %q", code, key)
+			}
+		}
+	})
+}
