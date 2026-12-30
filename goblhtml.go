@@ -183,8 +183,14 @@ func WithHide(keys ...string) Option {
 // WithSeriesSeparator sets the character shown between the series and the
 // code of a document, such as "/" for "INV/001". The default is "-", and
 // SeriesSeparatorNone joins them without a separator. Nothing is added when
-// the document has no series, and the setting is ignored when the regime
-// requires a specific format, as Portugal does.
+// the document has no series.
+//
+// The setting only applies when nothing fixes how the number is written. It
+// is ignored when the document's country fixes it, as Portugal and Colombia
+// do, and when the document has the addon of a format that reports the
+// series and code as a single number, such as VeriFactu, the SDI, KSeF or
+// anything sent as UBL or CII. There the printed number matches the
+// reported one.
 func WithSeriesSeparator(sep string) Option {
 	return func(o *internal.Opts) {
 		o.SeriesSeparator = sep

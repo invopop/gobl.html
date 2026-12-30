@@ -63,8 +63,8 @@ type Opts struct {
 	// required in certain jurisdictions.
 	AdjustmentMode bool
 	// SeriesSeparator is the character shown between a document's series
-	// and code. Empty means the default, and SeriesSeparatorNone joins them
-	// without any separator.
+	// and code when neither its country nor its format fixes one. Empty means
+	// the default, and SeriesSeparatorNone joins them without any separator.
 	SeriesSeparator string
 	// Hide lists the keys of the document sections to hide using CSS.
 	Hide []string

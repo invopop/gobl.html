@@ -25,6 +25,7 @@ type Document interface {
 	GetCurrency() currency.Code
 	GetExt() tax.Extensions
 	GetPreceding() []*org.DocumentRef
+	GetAddons() []cbc.Key
 }
 
 type documentKey string
@@ -83,6 +84,7 @@ func (i *invoiceDoc) GetCode() cbc.Code                { return i.Code }
 func (i *invoiceDoc) GetRegime() tax.Regime            { return i.Regime }
 func (i *invoiceDoc) GetCurrency() currency.Code       { return i.Currency }
 func (i *invoiceDoc) GetPreceding() []*org.DocumentRef { return i.Preceding }
+func (i *invoiceDoc) GetAddons() []cbc.Key             { return i.Addons.List }
 func (i *invoiceDoc) GetExt() tax.Extensions {
 	if i.Tax == nil {
 		return tax.Extensions{}
@@ -101,6 +103,7 @@ func (d *deliveryDoc) GetCode() cbc.Code                { return d.Code }
 func (d *deliveryDoc) GetRegime() tax.Regime            { return d.Regime }
 func (d *deliveryDoc) GetCurrency() currency.Code       { return d.Currency }
 func (d *deliveryDoc) GetPreceding() []*org.DocumentRef { return d.Preceding }
+func (d *deliveryDoc) GetAddons() []cbc.Key             { return d.Addons.List }
 func (d *deliveryDoc) GetExt() tax.Extensions {
 	if d.Tax == nil {
 		return tax.Extensions{}
@@ -119,6 +122,7 @@ func (o *orderDoc) GetCode() cbc.Code                { return o.Code }
 func (o *orderDoc) GetRegime() tax.Regime            { return o.Regime }
 func (o *orderDoc) GetCurrency() currency.Code       { return o.Currency }
 func (o *orderDoc) GetPreceding() []*org.DocumentRef { return o.Preceding }
+func (o *orderDoc) GetAddons() []cbc.Key             { return o.Addons.List }
 func (o *orderDoc) GetExt() tax.Extensions {
 	if o.Tax == nil {
 		return tax.Extensions{}
@@ -137,4 +141,5 @@ func (p *paymentDoc) GetCode() cbc.Code                { return p.Code }
 func (p *paymentDoc) GetRegime() tax.Regime            { return p.Regime }
 func (p *paymentDoc) GetCurrency() currency.Code       { return p.Currency }
 func (p *paymentDoc) GetPreceding() []*org.DocumentRef { return p.Preceding }
+func (p *paymentDoc) GetAddons() []cbc.Key             { return p.Addons.List }
 func (p *paymentDoc) GetExt() tax.Extensions           { return p.Ext }
